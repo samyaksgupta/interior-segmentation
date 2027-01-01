@@ -1,18 +1,51 @@
-# Interior wall and floor segmentation
+# Wall and floor segmentation
 
-A 539k-parameter U-Net trained from random weights, compared with a classical GrabCut baseline.
-No pretrained or fine-tuned model is used.
+Upload an interior photo, get pixel masks for the **walls** and **floor**. The model was trained from random
+weights (no pretrained segmentation model) and runs entirely in your browser.
 
-- `wall_floor_segmentation.ipynb` - submission notebook (self-contained, runs on a fresh Colab CPU)
-- `train_colab.ipynb` - GPU training notebook
-- `src/` - model, data preparation, training, inference, evaluation
-- `scripts/build_notebook.py` - rebuilds the submission notebook
-- `docs/` - method and findings (also shown in the notebook)
-- `outputs/results.json` - metrics, timing, memory
+**[Open the live demo](https://samyaksgupta.github.io/wall-floor-segmentation/)**
 
-Reproduce: download the three ADE20K parquet files into `data/ade20k/` (see the notebook's training section), then
+![Demo screenshot](demo.png)
 
-    python src/prepare_data.py
-    python src/train.py --epochs 40
-    python src/evaluate.py
-    python scripts/build_notebook.py
+## How it works
+
+    photo -> resize to 256 px -> U-Net (539k parameters) -> average with mirrored pass -> wall / floor masks
+
+- Depthwise-separable convolutions keep it small; skip connections keep edges.
+- Loss: cross-entropy + Dice. Optimiser: AdamW with a cosine schedule.
+- Trained on 7,626 interiors from ADE20K SceneParse150.
+
+## Results on 378 held-out photos
+
+| Method | Wall IoU | Floor IoU | Time (laptop CPU) |
+|---|---|---|---|
+| Position guess only | 0.37 | 0.44 | under 1 ms |
+| GrabCut (classical) | 0.42 | 0.42 | 781 ms |
+| U-Net | 0.64 | 0.73 | 42 ms |
+| U-Net + mirrored pass | 0.65 | 0.74 | 63 ms |
+
+Times are from PyTorch runs that also applied an edge-smoothing filter, which the web demo leaves out.
+
+Columns below: input, ground truth, U-Net, GrabCut.
+
+### Typical cases
+![Typical results](typical.jpg)
+
+### Failure cases
+![Failure cases](failure.jpg)
+
+Unusual viewpoints, large foreground furniture, look-alike planes and open doorways cause most errors.
+Rugs are a separate class in the training data, so they are often left out of the floor.
+
+## Files
+
+| File | Purpose |
+|---|---|
+| `index.html` | page and write-up |
+| `app.js` | preprocessing, inference and drawing |
+| `model.onnx` | trained weights |
+
+## Credits
+
+Data: [ADE20K](https://groups.csail.mit.edu/vision/datasets/ADE20K/) (MIT CSAIL), for non-commercial research and
+education. Tools: PyTorch, ONNX Runtime Web, OpenCV. Built with help from Claude Code.
