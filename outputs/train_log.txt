@@ -1,0 +1,2 @@
+params 538779 train 7626
+epoch 1 loss 1.292 val wall 0.433 floor 0.557 min 4.6

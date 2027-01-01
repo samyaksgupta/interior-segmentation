@@ -1,0 +1,9 @@
+# CPU-only PyTorch wheels are published on the official PyTorch CPU index.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.16.0+cpu
+opencv-python==5.1.0.95
+numpy==2.4.6
+pillow==13.0.0
+matplotlib==3.11.2
+pyarrow==27.0.0
+ipykernel==7.4.0
