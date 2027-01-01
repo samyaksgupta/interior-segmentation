@@ -5,7 +5,8 @@ weights (no pretrained segmentation model) and runs entirely in your browser.
 
 **[Open the live demo](https://samyaksgupta.github.io/wall-floor-segmentation/)**
 
-![Demo screenshot](demo.png)
+<img width="1200" height="900" alt="image" src="https://github.com/user-attachments/assets/a58ca199-cdc9-4376-a9a0-3d4195a75c68" />
+
 
 ## How it works
 
@@ -29,10 +30,12 @@ Times are from PyTorch runs that also applied an edge-smoothing filter, which th
 Columns below: input, ground truth, U-Net, GrabCut.
 
 ### Typical cases
-![Typical results](typical.jpg)
+<img width="1280" height="720" alt="image" src="https://github.com/user-attachments/assets/8fba761f-01b8-4b2c-9fed-1830766571e0" />
+
 
 ### Failure cases
-![Failure cases](failure.jpg)
+<img width="1280" height="720" alt="image" src="https://github.com/user-attachments/assets/762dcde5-47b0-4057-8b93-35294cade58f" />
+
 
 Unusual viewpoints, large foreground furniture, look-alike planes and open doorways cause most errors.
 Rugs are a separate class in the training data, so they are often left out of the floor.
